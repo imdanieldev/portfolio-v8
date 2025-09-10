@@ -44,4 +44,11 @@ export default defineNuxtConfig({
       ],
     },
   },
+  experimental: {
+    defaults: {
+      nuxtLink: {
+        activeClass: 'bg-black/5 dark:bg-white/5',
+      },
+    },
+  },
 })

@@ -1,10 +1,10 @@
 <template>
-  <div>
-    <div class="bg-white text-black dark:bg-black dark:text-white w-full min-h-svh flex flex-col justify-start items-center relative vazirmatn">
-      <div class="p-3 w-full fixed bottom-0 md:top-0 left-0">
-        <menu class="w-full flex flex-wrap justify-center flex-col gap-2 sm:justify-between sm:flex-row items-center py-4 md:py-6 px-4 bg-black/5 dark:bg-white/5 rounded-md">
+  <div class="min-h-svh relative">
+    <div class="bg-white text-black dark:bg-black dark:text-white w-full min-h-svh vazirmatn">
+      <div class="p-3 w-full h-fit fixed bottom-0 md:top-0 left-0" id="menu">
+        <menu class="w-full flex flex-wrap justify-center flex-col gap-2 sm:justify-between sm:flex-row items-center py-4 md:py-6 px-4 bg-black/5 dark:bg-white/5 rounded-md backdrop-blur-3xl">
           <h1 class="hidden sm:inline text-xl md:text-2xl">{{ $t('name') }}</h1>
-          <ul class="flex gap-2 md:gap-4">
+          <ul class="flex gap-2 md:gap-4 flex-wrap">
             <li><NuxtLink to="/" class="px-2 sm:px-4 py-2 rounded-md hover:bg-black/5 dark:hover:bg-white/5">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 inline md:hidden" viewBox="0 0 24 24">
               <!-- Icon from Huge Icons by Hugeicons - undefined -->
@@ -41,7 +41,7 @@
           </ul>
         </menu>
       </div>
-      <main>
+      <main class="w-full min-h-svh">
         <NuxtPage />
       </main>
     </div>
@@ -51,12 +51,18 @@
 onMounted(()=>{
   const setpageheight = ()=>{
     if(window.matchMedia("(width >= 48rem)").matches){
-            
+      document.querySelector("main").style.paddingTop = document.querySelector("#menu").offsetHeight + "px";
+      document.querySelector("main").style.paddingBottom = 0;
     }else{
-      console.log(2);
+      document.querySelector("main").style.paddingBottom = document.querySelector("#menu").offsetHeight + "px";
+      document.querySelector("main").style.paddingTop = 0;
     }
+    document.documentElement.style.setProperty('--menu', document.querySelector("#menu").offsetHeight + "px");
   }
   setpageheight();
+  window.addEventListener("resize", ()=>{
+    setpageheight();
+  });
 });
 </script>
 <style>

@@ -3,5 +3,9 @@
   "home": "Home",
   "skills": "Skills",
   "contact": "Contact",
-  "projects": "Projects" 
+  "projects": "Projects",
+  "t1": "Web Developer",
+  "footer": "All material and intellectual property rights for this site are reserved.",
+  "fa": "Persian",
+  "en": "English"
 }
